@@ -11,7 +11,8 @@
     "GoldToolMiningMixin",
     "AgeLockPickupMixin",
     "AgeLockSlotMixin",
-    "AgeLockCombinerResultMixin"
+    "AgeLockCombinerResultMixin",
+    "ObsidianFormMixin"
   ],
   "injectors": {
     "defaultRequire": 1

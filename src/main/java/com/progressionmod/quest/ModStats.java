@@ -16,6 +16,8 @@ public final class ModStats {
     public static final Identifier QUESTS_COMPLETED = register("quests_completed");
     public static final Identifier AGES_REACHED = register("ages_reached");
     public static final Identifier BIOMES_VISITED = register("biomes_visited");
+    /** Lava sources the player turned into obsidian (awarded to players near the lava). */
+    public static final Identifier OBSIDIAN_FORMED = register("obsidian_formed");
 
     private ModStats() {}
 

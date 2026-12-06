@@ -292,8 +292,9 @@
         "copper/bucket"
       ],
       "task": {
-        "type": "advancement",
-        "advancement": "minecraft:story/form_obsidian",
+        "type": "custom",
+        "target": "progressionmod:obsidian_formed",
+        "count": 1,
         "label": "Form obsidian"
       },
       "rewards": {

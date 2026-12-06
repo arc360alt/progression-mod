@@ -31,7 +31,7 @@ Yes gold can mine diamond in this mod. You need gold pickaxe to get diamonds, no
 
 ## Step 3 - Amethyst (the new tier above diamond)
 
-Amethyst ore only generates as deepslate amethyst ore, and it is very rare. It only spawns between y -64 and y -16 and there is at most one per chunk on average. Look for it while strip mining at deep levels.
+Amethyst ore only generates as deepslate amethyst ore, and it is rarer than diamonds but a bit more common than ancient debris. It spawns in small veins of 1 to 4 blocks between y -64 and y 0, inside deepslate only. Look for it while strip mining at deep levels.
 
 When you mine deepslate amethyst ore you get raw amethyst. To turn it into an amethyst ingot you cannot just smelt the raw amethyst directly anymore. You need to do this first:
 
@@ -97,7 +97,7 @@ It has 25 durability so it breaks after 25 uses. Craft it from endium materials.
 | Iron | Need copper tools first |
 | Gold | Need iron tools first |
 | Diamond | Need gold pickaxe |
-| Amethyst | Find deepslate amethyst ore (y -64 to -16), make unsmelted alloy, smelt it |
+| Amethyst | Find deepslate amethyst ore (y -64 to 0), make unsmelted alloy, smelt it |
 | Netherite | Find Amethyst to Netherite Upgrade template, upgrade amethyst gear |
 | Endium | Find Netherite to Endium Upgrade template, upgrade netherite gear |
 
