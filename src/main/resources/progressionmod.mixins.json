@@ -12,7 +12,8 @@
     "AgeLockPickupMixin",
     "AgeLockSlotMixin",
     "AgeLockCombinerResultMixin",
-    "ObsidianFormMixin"
+    "ObsidianFormMixin",
+    "PiglinDistractMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -157,8 +157,9 @@
         "gold/nether"
       ],
       "task": {
-        "type": "advancement",
-        "advancement": "minecraft:nether/distract_piglin",
+        "type": "custom",
+        "target": "progressionmod:piglins_distracted",
+        "count": 1,
         "label": "Distract a piglin with gold"
       },
       "rewards": {

@@ -57,6 +57,7 @@
   "stat.progressionmod.ages_reached": "Ages Reached",
   "stat.progressionmod.biomes_visited": "Biomes Visited",
   "stat.progressionmod.obsidian_formed": "Obsidian Formed",
+  "stat.progressionmod.piglins_distracted": "Piglins Distracted",
   "text.autoconfig.progressionmod.option.ageItemLocking": "Age Item Locking",
   "text.autoconfig.progressionmod.option.ageItemLocking.@Tooltip": "Tools and armor from ages you haven't reached can't be picked up, taken from containers, used or worn.",
   "text.autoconfig.progressionmod.option.shareQuestProgress": "Share Quest Progress",

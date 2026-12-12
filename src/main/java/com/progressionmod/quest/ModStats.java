@@ -18,6 +18,8 @@ public final class ModStats {
     public static final Identifier BIOMES_VISITED = register("biomes_visited");
     /** Lava sources the player turned into obsidian (awarded to players near the lava). */
     public static final Identifier OBSIDIAN_FORMED = register("obsidian_formed");
+    /** Times an adult piglin took gold from the player, thrown or handed over. */
+    public static final Identifier PIGLINS_DISTRACTED = register("piglins_distracted");
 
     private ModStats() {}
 
