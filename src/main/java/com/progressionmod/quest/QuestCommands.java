@@ -1,7 +1,6 @@
 package com.progressionmod.quest;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -12,6 +11,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
@@ -57,12 +57,12 @@ public final class QuestCommands {
                 .then(Commands.literal("age")
                         .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("age", StringArgumentType.word()).suggests(AGES)
+                                .then(Commands.argument("age", StringArgument.word()).suggests(AGES)
                                         .executes(QuestCommands::setAge))))
                 .then(Commands.literal("complete")
                         .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("quest", StringArgumentType.greedyString()).suggests(QUESTS)
+                                .then(Commands.argument("quest", StringArgument.greedyString()).suggests(QUESTS)
                                         .executes(QuestCommands::complete))))
                 .then(Commands.literal("reset")
                         .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
@@ -93,7 +93,7 @@ public final class QuestCommands {
 
     private static int setAge(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        String name = StringArgumentType.getString(ctx, "age");
+        String name = StringArgument.getString(ctx, "age");
         int index;
         if (name.equals("ascended")) {
             index = Age.COUNT;
@@ -113,7 +113,7 @@ public final class QuestCommands {
 
     private static int complete(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        String id = StringArgumentType.getString(ctx, "quest");
+        String id = StringArgument.getString(ctx, "quest");
         if (!QuestManager.forceComplete(player, id)) {
             ctx.getSource().sendFailure(Component.literal("Unknown quest: " + id));
             return 0;
