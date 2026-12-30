@@ -164,7 +164,7 @@ public class QuestScreen extends Screen {
         // Focus sits in the canvas corner and glides back to the selected (or next open) quest.
         addRenderableWidget(new QuestButton(contentX + 2, listTop + 2, font.width("Focus") + 14, BUTTON_H - 2,
                 Component.literal("Focus"), 0xFF8A8A9A,
-                b -> tree.focus(selected != null ? selected : firstOpenQuest(selectedAge), true))).visible = treeMode;
+                b -> tree.focus(selected != null ? selected : firstOpenQuest(selectedAge), true))).setVisible(treeMode);
         int[] card = tree.cardBounds();
         treeTrackButton = addRenderableWidget(new QuestButton(card[0] + 6, card[1] + card[3] - 23, card[2] - 12, BUTTON_H + 1,
                 Component.literal("Track"), GOLD, b -> toggleTrack()));
@@ -208,10 +208,10 @@ public class QuestScreen extends Screen {
         Component label = Component.literal(tracked ? "✖ Untrack" : "★ Track");
         trackButton.active = trackable;
         trackButton.setMessage(label);
-        trackButton.visible = !treeMode;
+        trackButton.setVisible(!treeMode);
         treeTrackButton.active = trackable;
         treeTrackButton.setMessage(label);
-        treeTrackButton.visible = treeMode && tree.isCardOpen();
+        treeTrackButton.setVisible(treeMode && tree.isCardOpen());
     }
 
     // ── Hooks for the tree view ──────────────────────────────────────────────
@@ -268,7 +268,8 @@ public class QuestScreen extends Screen {
     // ── Rendering ────────────────────────────────────────────────────────────
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX(), mouseY = g.mouseY();
         int accent = accent();
         // Frame
         g.fill(left - 1, top - 1, left + panelW + 1, top + panelH + 1, 0xFF050507);
@@ -287,7 +288,7 @@ public class QuestScreen extends Screen {
             drawDetails(g, mouseX, mouseY);
         }
 
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g);
     }
 
     private void drawTitleBar(GuiGraphicsExtractor g, int accent) {
@@ -580,7 +581,7 @@ public class QuestScreen extends Screen {
             tick();
             return handled;
         }
-        // 26.3 uses SDL button numbers (left = 1), so compare against the constant, not 0.
+        // Since 26.3 Minecraft uses SDL button numbers (left = 1), so compare against the constant, not 0.
         if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
 
         for (int i = 0; i < Age.COUNT; i++) {
@@ -750,7 +751,7 @@ public class QuestScreen extends Screen {
     }
 
     private void click() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     private static boolean isIn(double mx, double my, int x, int y, int w, int h) {

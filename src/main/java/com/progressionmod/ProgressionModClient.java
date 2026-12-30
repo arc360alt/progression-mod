@@ -5,6 +5,7 @@ import com.progressionmod.client.EndiumMarkerRenderer;
 import com.progressionmod.client.ProgressionModKeys;
 import com.progressionmod.client.QuestHud;
 import com.progressionmod.client.QuestScreen;
+import com.progressionmod.entities.EndiumMarkerEntity;
 import com.progressionmod.entities.ModEntities;
 import com.progressionmod.items.QuestBookItem;
 import com.progressionmod.quest.Age;
@@ -16,10 +17,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -28,7 +32,9 @@ import net.minecraft.sounds.SoundEvents;
 public class ProgressionModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(ModEntities.ENDIUM_MARKER, EndiumMarkerRenderer::new);
+        // 26.4 made entity renderers a client registry keyed by the entity type's id.
+        EntityRendererProvider<EndiumMarkerEntity> markerRenderer = EndiumMarkerRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ENDIUM_MARKER_KEY.identifier(), markerRenderer);
 
         ProgressionModKeys.register();
         AgeLocks.clientAge = player -> ClientQuestState.age;
@@ -52,11 +58,11 @@ public class ProgressionModClient implements ClientModInitializer {
             Minecraft mc = context.client();
             if (payload.ageUp()) {
                 ClientQuestState.age = payload.age();
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE));
             } else {
                 QuestDefinition quest = ClientQuestState.QUESTS.get(payload.questId());
                 if (quest != null) QuestHud.showQuestComplete(quest, payload.completer());
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.4f, 0.6f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_LEVELUP), 1.4f, 0.6f));
             }
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientQuestState.reset());

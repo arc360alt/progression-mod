@@ -9,9 +9,11 @@ import com.progressionmod.items.ModItems;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
@@ -25,11 +27,12 @@ import java.util.Arrays;
  */
 public final class QuestCommands {
 
-    private static final SuggestionProvider<CommandSourceStack> AGES = (ctx, builder) ->
-            SharedSuggestionProvider.suggest(Arrays.stream(Age.values()).map(a -> a.id), builder);
+    // Server-only: players' clients ask the server for these, since they depend on the server's quest data.
+    private static final SuggestionProvider<CommandSourceStack> AGES = SuggestionProviders.serverOnly((server, ctx, builder) ->
+            SuggestionContext.suggest(Arrays.stream(Age.values()).map(a -> a.id), builder));
 
-    private static final SuggestionProvider<CommandSourceStack> QUESTS = (ctx, builder) ->
-            SharedSuggestionProvider.suggest(QuestRegistry.SERVER.all().stream().map(QuestDefinition::id), builder);
+    private static final SuggestionProvider<CommandSourceStack> QUESTS = SuggestionProviders.serverOnly((server, ctx, builder) ->
+            SuggestionContext.suggest(QuestRegistry.SERVER.all().stream().map(QuestDefinition::id), builder));
 
     private QuestCommands() {}
 
@@ -49,20 +52,20 @@ public final class QuestCommands {
                     return 1;
                 }))
                 .then(Commands.literal("info")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player()).executes(QuestCommands::info)))
                 .then(Commands.literal("age")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("age", StringArgumentType.word()).suggests(AGES)
                                         .executes(QuestCommands::setAge))))
                 .then(Commands.literal("complete")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("quest", StringArgumentType.greedyString()).suggests(QUESTS)
                                         .executes(QuestCommands::complete))))
                 .then(Commands.literal("reset")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
                             if (QuestManager.reset(player)) {

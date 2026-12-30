@@ -78,8 +78,8 @@ public class ModConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 15, 0xFFFFFFFF);
         g.text(font, Component.literal("Gameplay"), leftX, rowsTop - 13, 0xFFFFC94D, true);
         g.text(font, Component.literal("Quest HUD"), rightX, rowsTop - 13, 0xFFFFC94D, true);

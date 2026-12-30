@@ -7,7 +7,7 @@
   <a href="http://arc360hub.com"><img src="https://arc360alt.github.io/NeoCode/128x/domain_icon_bg.png" width="90" alt="Website"></a>
   <a href="https://www.notion.so/3558c68151618064bdc9eeadecaffe7f?v=3558c681516180289c2d000cae596aa3&source=copy_link"><img src="https://arc360alt.github.io/NeoCode/128x/notion_icon_bg.png" width="90" alt="Notion"></a>
 </p>
-<p align="center"><strong>A progression overhaul for Minecraft 26.3.</strong> Work your way up through 10 ages, from bare hands and flint to the End, by completing quests that unlock each new tier of tools and armor.</p>
+<p align="center"><strong>A progression overhaul for Minecraft 26.4.</strong> Work your way up through 10 ages, from bare hands and flint to the End, by completing quests that unlock each new tier of tools and armor.</p>
 
 <h2 align="center">Features</h2>
 <div>
@@ -38,7 +38,7 @@
 <div align="center">
 
 - Found a bug? Report it on the GitHub issues page, linked in the side panel.
-- Stuck? Check your Quest Book, or read [PROGRESSION_GUIDE.md](https://github.com/arc360alt/progression-mod/blob/26.3/PROGRESSION_GUIDE.md).
-- Making a modpack? See [QUESTS.md](https://github.com/arc360alt/progression-mod/blob/26.3/QUESTS.md) to write your own quests.
+- Stuck? Check your Quest Book, or read [PROGRESSION_GUIDE.md](https://github.com/arc360alt/progression-mod/blob/26.4/PROGRESSION_GUIDE.md).
+- Making a modpack? See [QUESTS.md](https://github.com/arc360alt/progression-mod/blob/26.4/QUESTS.md) to write your own quests.
 
 </div>

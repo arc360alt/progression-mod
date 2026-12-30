@@ -7,7 +7,6 @@ import com.progressionmod.quest.Age;
 import com.progressionmod.quest.QuestDefinition;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -62,7 +61,7 @@ public final class QuestHud {
         return new ItemStack(BuiltInRegistries.ITEM.getValue(quest.icon()));
     }
 
-    public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
+    public static void extract(GuiGraphicsExtractor g) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         ModConfig config = ModConfig.get();

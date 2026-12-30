@@ -49,9 +49,9 @@ public class QuestButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor g) {
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-        boolean hovered = active && isHoveredOrFocused();
+        boolean hovered = active && isHighlighted();
         boolean isSelected = selected.get();
 
         int background = !active ? 0xFF1A1A1A : isSelected ? 0xFF33333F : hovered ? 0xFF2C2C34 : 0xFF222228;
